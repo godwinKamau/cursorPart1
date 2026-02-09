@@ -15,6 +15,9 @@ extension/.env
 # Convex generated (will be regenerated)
 convex/_generated/
 
+# TypeScript build info (incremental compilation cache)
+*.tsbuildinfo
+
 # IDE
 .vscode/
 .idea/
