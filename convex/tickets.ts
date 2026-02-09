@@ -30,6 +30,21 @@ export const getByUser = query({
 });
 
 /**
+ * Get non-completed tickets assigned to a specific user (for extension).
+ */
+export const getActiveByUser = query({
+  args: { clerkId: v.string() },
+  handler: async (ctx, args) => {
+    const tickets = await ctx.db
+      .query("tickets")
+      .withIndex("by_assignedTo", (q) => q.eq("assignedTo", args.clerkId))
+      .order("desc")
+      .collect();
+    return tickets.filter((t) => t.status !== "completed");
+  },
+});
+
+/**
  * Get a single ticket by ID.
  */
 export const getById = query({
