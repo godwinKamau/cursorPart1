@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+extension/node_modules/
+
+# Build output
+dist/
+extension/dist/
+
+# Environment files
+.env.local
+.env
+extension/.env.local
+extension/.env
+
+# Convex generated (will be regenerated)
+convex/_generated/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
