@@ -1,10 +1,11 @@
 {
-  "name": "Hello Extensions",
-  "description": "Base Level Extension",
-  "version": "1.0",
   "manifest_version": 3,
+  "name": "Ticket Tracker",
+  "version": "1.0.0",
+  "description": "View and update your assigned tickets",
   "action": {
-    "default_popup": "hello.html",
-    "default_icon": "icon.png"
-  }
+    "default_popup": "popup.html",
+    "default_title": "Ticket Tracker"
+  },
+  "permissions": ["storage", "tabs"]
 }
