@@ -33,17 +33,22 @@ export default function App() {
 /* ── Sign-in screen ── */
 function SignInScreen() {
   const clerk = useClerk();
-  const popupUrl = chrome.runtime.getURL("popup.html");
+  const APP_URL = import.meta.env.VITE_APP_URL as string;
+  const extensionId = chrome.runtime.id;
 
   const handleSignIn = () => {
     if (!clerk.loaded) return;
-    
-    // Get the sign-in URL from Clerk
+
+    // Use path for ext_id so it survives Clerk's redirect (query/hash may be overwritten)
+    const redirectUrl = `${APP_URL}/auth/extension-callback/${extensionId}`;
     const signInUrl = clerk.buildSignInUrl({
-      redirectUrl: popupUrl,
+      redirectUrl,
     });
-    
-    // Open in a new tab for Chrome extension
+
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/9b0f467d-1906-433f-ba31-24599066a927',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'extension/App.tsx:handleSignIn',message:'Extension sign-in initiated',data:{signInUrl,redirectUrl,APP_URL,extensionId,hasAppUrl:!!APP_URL},timestamp:Date.now(),hypothesisId:'h2'})}).catch(()=>{});
+    // #endregion
+
     chrome.tabs.create({ url: signInUrl });
   };
 

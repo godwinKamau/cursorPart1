@@ -7,5 +7,11 @@
     "default_popup": "popup.html",
     "default_title": "Ticket Tracker"
   },
-  "permissions": ["storage", "tabs"]
+  "permissions": ["storage", "tabs", "cookies"],
+  "host_permissions": [
+    "http://localhost:5173/*",
+    "http://127.0.0.1:7242/*",
+    "https://*.clerk.accounts.dev/*",
+    "https://proper-antelope-151.convex.site/*"
+  ]
 }

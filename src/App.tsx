@@ -13,6 +13,7 @@ import Dashboard from "./pages/Dashboard";
 import CreateTicket from "./pages/CreateTicket";
 import ProjectSettings from "./pages/ProjectSettings";
 import LoginPage from "./pages/LoginPage";
+import ExtensionAuthCallback from "./pages/ExtensionAuthCallback";
 
 function SyncUser({ children }: { children: React.ReactNode }) {
   const { user, isLoaded } = useUser();
@@ -41,16 +42,22 @@ function SyncUser({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return (
-    <>
-      <SignedOut>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
-      </SignedOut>
-      <SignedIn>
-        <SyncUser>
-          <Routes>
+    <Routes>
+      <Route path="/auth/extension-callback/:extId" element={<ExtensionAuthCallback />} />
+      <Route path="/auth/extension-callback" element={<ExtensionAuthCallback />} />
+      <Route
+        path="*"
+        element={
+          <>
+            <SignedOut>
+              <Routes>
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="*" element={<Navigate to="/login" replace />} />
+              </Routes>
+            </SignedOut>
+            <SignedIn>
+              <SyncUser>
+                <Routes>
             {/* Project list (no Layout nav — standalone) */}
             <Route
               path="/projects"
@@ -90,9 +97,12 @@ export default function App() {
             {/* Redirect root to projects list */}
             <Route path="/" element={<Navigate to="/projects" replace />} />
             <Route path="*" element={<Navigate to="/projects" replace />} />
-          </Routes>
-        </SyncUser>
-      </SignedIn>
-    </>
+                </Routes>
+              </SyncUser>
+            </SignedIn>
+          </>
+        }
+      />
+    </Routes>
   );
 }

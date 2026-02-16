@@ -59,5 +59,8 @@ export default defineConfig({
     "import.meta.env.VITE_CLERK_PUBLISHABLE_KEY": JSON.stringify(
       env.VITE_CLERK_PUBLISHABLE_KEY || ""
     ),
+    "import.meta.env.VITE_APP_URL": JSON.stringify(
+      env.VITE_APP_URL || "http://localhost:5173"
+    ),
   },
 });

@@ -7,19 +7,13 @@ import App from "./App";
 
 const convexUrl = import.meta.env.VITE_CONVEX_URL as string;
 const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string;
+const APP_URL = import.meta.env.VITE_APP_URL as string;
 
 const convex = new ConvexReactClient(convexUrl);
 
-const POPUP_URL = chrome.runtime.getURL("popup.html");
-
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <ClerkProvider
-      publishableKey={clerkPubKey}
-      afterSignOutUrl={POPUP_URL}
-      signInFallbackRedirectUrl={POPUP_URL}
-      signUpFallbackRedirectUrl={POPUP_URL}
-    >
+    <ClerkProvider publishableKey={clerkPubKey} syncHost={APP_URL}>
       <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
         <App />
       </ConvexProviderWithClerk>
